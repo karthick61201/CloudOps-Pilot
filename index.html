@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CloudOps IT Service Desk demonstration dashboard">
+  <title>CloudOps | IT Service Desk</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="CloudOps home" data-go="dashboard">
+      <span class="brand-icon">C</span>
+      <span><strong>CloudOps</strong><small>IT SERVICE DESK</small></span>
+    </a>
+
+    <p class="nav-label">WORKSPACE</p>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-link" data-page="tickets"><span>▤</span> Tickets</button>
+      <button class="nav-link" data-page="services"><span>◈</span> IT Services</button>
+      <button class="nav-link" data-page="knowledge"><span>▧</span> Knowledge Base</button>
+      <button class="nav-link" data-page="new-ticket"><span>＋</span> Create Ticket</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="online-card">
+        <span class="status-dot"></span><strong>All systems operational</strong>
+        <small>Demo environment</small>
+      </div>
+      <div class="user-profile">
+        <div class="avatar">KC</div>
+        <div><strong>Karthick_Cloud_Engineer</strong><small>Administrator</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">Workspace <span>/</span> <b id="pageName">Dashboard</b></div>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <span class="environment"><span class="status-dot"></span> DEMO ENVIRONMENT</span>
+        <div class="top-avatar" title="Karthick_Cloud_Engineer">KC</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+      <div class="welcome">
+        <div>
+          <span class="eyebrow">CLOUDOPS CONTROL CENTER</span>
+          <h2>Welcome back, Karthick</h2>
+          <p>Here is an overview of your IT support environment.</p>
+        </div>
+        <button class="primary-btn" data-go="new-ticket">＋ Create new ticket</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">▤</span><span class="trend">All requests</span></div><span class="stat-label">Total Tickets</span><h2 id="totalTickets">0</h2><small>Tickets in this demo workspace</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">◷</span><span class="trend warning">Needs attention</span></div><span class="stat-label">Open Tickets</span><h2 id="openTickets">0</h2><small>Awaiting support</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">↻</span><span class="trend info">In progress</span></div><span class="stat-label">In Progress</span><h2 id="progressTickets">0</h2><small>Currently being handled</small></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon green">✓</span><span class="trend success">Completed</span></div><span class="stat-label">Resolved Tickets</span><h2 id="resolvedTickets">0</h2><small>Successfully resolved</small></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Recent support tickets</h3><p>Latest activity from your helpdesk</p></div><button class="text-btn" data-go="tickets">View all →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Ticket ID</th><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead><tbody id="recentTickets"></tbody></table></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h3>Service health</h3><p>Current service availability (sample data)</p></div><span class="health-pill">● Healthy</span></div>
+          <div class="service-list" id="dashboardServices"></div>
+        </section>
+      </div>
+      <section class="panel quick-panel">
+        <div><h3>Need technical assistance?</h3><p>Create a support request and track it from your ticket workspace.</p></div>
+        <button class="primary-btn" data-go="new-ticket">Create a ticket</button>
+      </section>
+    </section>
+
+    <!-- TICKETS -->
+    <section class="page" id="tickets">
+      <div class="section-intro"><h2>Ticket Management</h2><p>Search and review support requests submitted to the service desk.</p></div>
+      <section class="panel">
+        <div class="filters">
+          <input id="ticketSearch" type="search" placeholder="Search by ID, subject or category..." aria-label="Search tickets">
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option><option value="Open">Open</option><option value="In Progress">In Progress</option><option value="Resolved">Resolved</option>
+          </select>
+          <button class="primary-btn" data-go="new-ticket">＋ New ticket</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>Ticket ID</th><th>Subject</th><th>Category</th><th>Priority</th><th>Status</th></tr></thead><tbody id="allTickets"></tbody></table></div>
+      </section>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="page" id="services">
+      <div class="section-intro"><h2>IT Services</h2><p>Explore the sample infrastructure and support services managed by CloudOps.</p></div>
+      <div class="service-grid" id="allServices"></div>
+      <p class="notice">Service health values are illustrative demo data; this page is not connected to live infrastructure monitoring.</p>
+    </section>
+
+    <!-- KNOWLEDGE -->
+    <section class="page" id="knowledge">
+      <div class="section-intro"><h2>Knowledge Base</h2><p>Quick reference articles for common IT support questions.</p></div>
+      <input class="article-search" id="articleSearch" type="search" placeholder="Search help articles..." aria-label="Search knowledge base">
+      <div class="article-grid" id="articles"></div>
+    </section>
+
+    <!-- NEW TICKET -->
+    <section class="page" id="new-ticket">
+      <div class="section-intro"><h2>Create Support Ticket</h2><p>Provide the details below to create a new support request.</p></div>
+      <form class="form-panel" id="ticketForm">
+        <div class="form-group"><label for="subject">Ticket subject *</label><input id="subject" name="subject" type="text" placeholder="Briefly describe your issue" maxlength="100" required></div>
+        <div class="form-row">
+          <div class="form-group"><label for="category">Category *</label><select id="category" name="category" required><option value="">Select category</option><option>Network</option><option>Hardware</option><option>Software</option><option>Cloud Infrastructure</option><option>Account Management</option><option>Other</option></select></div>
+          <div class="form-group"><label for="priority">Priority *</label><select id="priority" name="priority" required><option value="">Select priority</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select></div>
+        </div>
+        <div class="form-group"><label for="description">Issue description</label><textarea id="description" name="description" rows="5" placeholder="Add useful details about the issue (optional)"></textarea></div>
+        <button class="primary-btn" type="submit">Submit support ticket</button>
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <footer><span>© 2026 CloudOps IT Service Desk</span><span>Administrator: Karthick_Cloud_Engineer</span><span>Frontend demo · No backend connected</span></footer>
+  </main>
+</div>
+</body>
+</html>
