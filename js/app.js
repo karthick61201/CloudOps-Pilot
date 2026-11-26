@@ -200,10 +200,33 @@ document.getElementById("ticketForm").addEventListener("submit", event => {
   showPage("tickets");
 });
 
+// Fetch and display the EC2 instance ID in the website header
+async function loadServerInfo() {
+    const serverLabel = document.getElementById("serverInstance");
+
+    try {
+        const response = await fetch("/server-info.txt", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve server information");
+        }
+
+        const instanceInfo = await response.text();
+        serverLabel.textContent = instanceInfo.trim();
+
+    } catch (error) {
+        console.error("Server information error:", error);
+        serverLabel.textContent = "Server information unavailable";
+    }
+}
+
 function initializeApp() {
   renderTickets();
   renderServices();
   renderArticles();
+  loadServerInfo();  // Load information about the EC2 server
 }
 
 initializeApp();
