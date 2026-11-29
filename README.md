@@ -20,6 +20,7 @@ Open `index.html` in a modern browser. No build tools or dependencies are requir
 4. In Properties > Static website hosting, enable hosting and set the index document to `index.html`.
 5. Configure the bucket policy and public access settings required by your assignment.
 6. Open the S3 website endpoint.
+                                     Thanks Note for my contribution
 
 ## Important notes
 
